@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spectre Automated — launch film</title>
+<style>
+@font-face{font-family:"Open Sans";font-weight:300;src:url(assets/fonts/open-sans-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"Open Sans";font-weight:400;src:url(assets/fonts/open-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Open Sans";font-weight:600;src:url(assets/fonts/open-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"DejaVu Sans Mono";src:url(assets/fonts/DejaVuSansMono.ttf)}
+:root{--blue:#00008B;--obs:#101116;--cit:#DFFF4F;--sil:#C2C5CD;--soft:#F6F6F3}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:720px;overflow:hidden;background:#000}
+body{font-family:"Open Sans",sans-serif;-webkit-font-smoothing:antialiased}
+#stage{position:relative;width:1280px;height:720px;overflow:hidden;background:var(--obs)}
+.abs{position:absolute}
+.bg{position:absolute;inset:0}
+#bgDark{background:radial-gradient(ellipse 62% 58% at 50% 46%,rgba(18,30,170,.62) 0%,rgba(0,0,139,.36) 34%,rgba(8,10,60,.35) 60%,rgba(16,17,22,0) 88%),var(--obs)}
+#bgLight{background:radial-gradient(ellipse 50% 46% at 50% 47%,#fff 0%,#fbfbf9 30%,var(--soft) 62%,#e8e8e2 100%)}
+.line{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;color:var(--soft);font-weight:400;font-size:50px;letter-spacing:-.01em}
+.w{display:inline-block;will-change:transform,opacity,filter}
+.cit{color:var(--cit)}
+.blu{color:var(--blue)}
+.mono{font-family:"DejaVu Sans Mono",monospace;text-transform:uppercase;letter-spacing:.32em}
+/* scene 1 */
+#s1{position:absolute;top:326px;white-space:nowrap;color:var(--soft);font-size:50px;font-weight:400;letter-spacing:-.01em}
+#s1 .slot{position:relative;display:inline-block;vertical-align:top;height:1.36em;width:1px}
+#s1 .slot span{position:absolute;left:0;top:0;white-space:nowrap}
+/* phones */
+.cam{position:absolute;inset:0;perspective:1600px;perspective-origin:50% 40%}
+.phone{position:absolute;left:640px;top:360px;width:300px;height:620px;margin:-310px 0 0 -150px;transform-style:preserve-3d}
+.face{position:absolute;inset:0;border-radius:50px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.front{background:#0a0b0e;box-shadow:0 0 0 1.5px #7d828c,0 0 0 3px #d6d8dd,0 0 0 4px #5d616a}
+.light .front{box-shadow:0 0 0 1.5px #7d828c,0 0 0 3px #d6d8dd,0 0 0 4px #5d616a,0 40px 70px -18px rgba(16,17,22,.45)}
+.back{transform:rotateY(180deg);background:linear-gradient(160deg,#34353b 0%,#1d1e22 45%,#141518 100%);box-shadow:0 0 0 1.5px #4a4d55,0 0 0 3px #8a8e96,0 40px 70px -18px rgba(16,17,22,.5)}
+.bump{position:absolute;left:18px;top:18px;width:122px;height:122px;border-radius:34px;background:linear-gradient(150deg,#2b2c31,#1a1b1f);box-shadow:inset 0 0 0 1.5px #44464d}
+.lens{position:absolute;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 40% 38%,#3a3f55 0%,#0b0c12 45%,#000 70%);box-shadow:0 0 0 4px #24252a,0 0 0 5.5px #55575e}
+.screen{position:absolute;inset:9px;border-radius:41px;overflow:hidden}
+.island{position:absolute;top:11px;left:50%;width:92px;height:27px;margin-left:-46px;background:#000;border-radius:14px;z-index:20}
+.sb{position:absolute;top:0;left:0;right:0;height:46px;z-index:15;display:flex;justify-content:space-between;align-items:center;padding:4px 28px 0 34px;font-size:12px;font-weight:600}
+.sb .ic{display:flex;gap:5px;align-items:center}
+.sb .bars{display:flex;gap:1.5px;align-items:flex-end}
+.sb .bars i{display:block;width:3px;background:currentColor;border-radius:1px}
+.sb .batt{width:22px;height:10px;border:1.3px solid currentColor;border-radius:3px;padding:1px;opacity:.95}
+.sb .batt b{display:block;height:100%;width:80%;background:currentColor;border-radius:1px}
+.navy{background:linear-gradient(180deg,#0a0d9a 0%,var(--blue) 40%,#000066 100%);color:var(--soft)}
+.scr-a{background:linear-gradient(180deg,#0b10a0 0%,#00008B 30%,#00005e 70%,#05062e 100%);color:var(--soft)}
+.lbl{font-size:9px;color:#aab0d8;letter-spacing:.02em}
+.tabs{display:flex;justify-content:center;gap:20px;font-size:8.5px;color:#9ea4cc;letter-spacing:.14em;text-transform:uppercase;font-family:"DejaVu Sans Mono",monospace}
+.tabs .on{color:var(--soft);border-bottom:1.5px solid var(--cit);padding-bottom:3px}
+.brandtxt{font-family:"DejaVu Sans Mono",monospace;letter-spacing:.42em;font-size:10px;text-align:center;color:var(--soft)}
+.row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.09)}
+.row .dot{width:28px;height:28px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font-size:11px;font-weight:600}
+.row .t s{display:block;text-decoration:none;font-size:8.5px;opacity:.65;margin-top:1px}
+.row .r{font-size:10px;opacity:.8}
+.wrow{border-bottom:1px solid #e6e6e1;color:var(--obs)}
+.pill{position:absolute;left:14px;right:14px;background:#fff;border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 24px rgba(0,0,40,.25);color:var(--obs)}
+.pill .ico{width:26px;height:26px;border-radius:50%;background:var(--blue);flex:none;display:flex;align-items:center;justify-content:center}
+.pill b{display:block;font-size:10.5px;font-weight:600}
+.pill s{display:block;text-decoration:none;font-size:8.5px;color:#6a6d78}
+.pill .now{margin-left:auto;font-size:8px;color:#8a8d96;align-self:flex-start}
+.btn{background:var(--blue);color:#fff;font-weight:600;text-align:center;border-radius:4px}
+.citbtn{display:inline-block;background:var(--cit);color:var(--obs);font-weight:600;font-size:10px;padding:6px 14px;border-radius:20px}
+.navbar{position:absolute;left:14px;right:14px;bottom:14px;height:42px;border-radius:21px;background:var(--obs);display:flex;justify-content:space-around;align-items:center}
+.navbar i{display:block;width:18px;height:18px;border:1.6px solid #9aa0b4;border-radius:5px}
+.icons{display:flex;justify-content:space-between;padding:0 4px}
+.icons div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:7.5px;color:#55586a}
+.icons span{width:36px;height:36px;border-radius:50%;background:#e9e9f2;display:flex;align-items:center;justify-content:center}
+.icons svg{width:18px;height:18px}
+.sec{font-size:8px;letter-spacing:.2em;text-transform:uppercase;font-family:"DejaVu Sans Mono",monospace;color:#7b7e8a;text-align:center;margin:12px 0 8px}
+/* card */
+#card{position:absolute;left:470px;top:105px;width:350px;height:520px;background:#fff;border-radius:18px;box-shadow:0 30px 60px -20px rgba(16,17,22,.35),0 0 0 1px rgba(16,17,22,.04);padding:28px 30px;color:var(--obs);transform-origin:50% 50%}
+#card .kv{display:flex;justify-content:space-between;font-size:12px;padding:6px 0}
+#card .kv span:first-child{color:#6b6e79}
+/* floating cards */
+.fc{position:absolute;width:250px;height:112px;margin:-56px 0 0 -125px;background:#fff;border-radius:14px;box-shadow:0 18px 40px -14px rgba(16,17,22,.3),0 0 0 1px rgba(16,17,22,.05);padding:16px 18px;color:var(--obs)}
+.fc .l{display:flex;align-items:center;gap:7px;font-size:12px;color:#6b6e79}
+.fc .l i{width:14px;height:14px;border-radius:50%;background:var(--blue);display:block}
+.fc b{display:block;font-size:25px;font-weight:600;margin:6px 0 3px;letter-spacing:-.01em}
+.fc s{display:block;text-decoration:none;font-size:11px;color:#6b6e79}
+/* side labels */
+.side{position:absolute;left:140px;top:262px;color:var(--obs)}
+.side h2{font-size:42px;font-weight:600;letter-spacing:-.02em}
+.side p{font-size:16px;line-height:1.35;color:#3b3e48;margin-top:6px}
+/* logo */
+.logo{position:absolute;width:480px;height:444px;mix-blend-mode:screen;transform-origin:162px 153px}
+.logo div{position:absolute;inset:0;background:url(assets/logo-plate.png) 0 0/480px 444px no-repeat}
+.under{position:absolute;left:0;right:0;text-align:center}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="bg" id="bgDark"></div>
+  <div class="bg" id="bgLight"></div>
+
+  <!-- 1 -->
+  <div id="s1"><span class="w" id="s1p">Your phone rings during</span>&nbsp;<span class="slot" id="s1slot"></span></div>
+
+  <!-- 2 -->
+  <div class="cam" id="camA"><div class="phone" id="phA"></div></div>
+
+  <!-- 3 -->
+  <div class="line" id="s3a" style="top:326px"><span class="w">What if</span> <span class="w">you</span> <span class="w">never</span></div>
+  <div class="line" id="s3b" style="top:326px"><span class="w cit">Missed</span> <span class="w">one again?</span></div>
+
+  <!-- 4 & 12 logo -->
+  <div class="logo" id="logo"><div id="logoS"></div><div id="logoW"></div></div>
+  <div class="under" id="meet" style="top:84px;color:var(--sil);font-size:14px;letter-spacing:.04em">Meet</div>
+  <div class="under" id="tag" style="top:568px;color:var(--cit);font-size:19px;font-weight:300">Websites, booking, AI receptionists and POS.</div>
+  <div class="under mono" id="caps" style="top:606px;color:var(--sil);font-size:10px">Spectre Automated</div>
+  <div class="under mono" id="caps2" style="top:592px;color:var(--sil);font-size:10px">Spectre Automated</div>
+
+  <!-- 5 -->
+  <div class="side" id="sAns"><h2>Answer<span class="blu">.</span></h2><p>Spectre picks up<br>while you work.</p></div>
+  <div class="cam light" id="camB"><div class="phone" id="phB"></div></div>
+
+  <!-- 6 -->
+  <div class="side" id="sBook"><h2>Book<span class="blu">.</span></h2><p>Requests arrive<br>ready to confirm.</p></div>
+  <div id="card"></div>
+
+  <!-- 7-9 -->
+  <div class="line" id="s8" style="top:84px;font-size:40px;color:var(--obs)"><span class="w">Every</span> <span class="w">call</span> <span class="w">becomes</span> <span class="w">a</span> <span class="w blu">next step.</span></div>
+  <div class="side" id="sSell"><h2>Sell<span class="blu">.</span></h2><p>Track the repair, the<br>deposit and the balance.</p></div>
+  <div class="cam light" id="camD"><div class="phone" id="phD"></div></div>
+  <div id="fcs"></div>
+
+  <!-- 10 -->
+  <div class="line" id="s10" style="top:322px;font-size:52px;font-weight:600;color:var(--obs);letter-spacing:-.02em"><span class="w">Website.</span> <span class="w blu">Booking.</span> <span class="w">Reception.</span> <span class="w">POS.</span></div>
+
+  <!-- 11 -->
+  <div class="line" id="s11a" style="top:268px"><span class="w">Websites that bring customers in.</span></div>
+  <div class="line" id="s11b" style="top:340px"><span class="w cit">Systems that keep business moving.</span></div>
+  <div class="under mono" id="s11c" style="top:440px;color:var(--sil);font-size:11px">Book a demo</div>
+</div>
+
+<script>
+// ---------- markup builders ----------
+const ICON={
+  web:'<svg viewBox="0 0 24 24" fill="none" stroke="#00008B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M6.5 8.5h2.5"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="#00008B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M8.5 13l2.5 2.5 4.5-4.5"/></svg>',
+  voice:'<svg viewBox="0 0 24 24" fill="none" stroke="#00008B" stroke-width="1.8" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg>',
+  pos:'<svg viewBox="0 0 24 24" fill="none" stroke="#00008B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2.5"/><path d="M12 16v4M8 20h8"/></svg>',
+  rec:'<svg viewBox="0 0 24 24" fill="none" stroke="#00008B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3.5" width="15" height="17" rx="2.5"/><path d="M8 8.5h8M8 12h8M8 15.5h4"/></svg>',
+  check:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  missed:'<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#C2C5CD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7L7 17M7 9v8h8"/></svg>',
+  calW:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M8.5 13l2.5 2.5 4.5-4.5"/></svg>'
+};
+const sb=(c)=>`<div class="sb" style="color:${c}"><span>9:41</span><span class="ic"><span class="bars"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span><span class="batt"><b></b></span></span></div>`;
+const frontShell=(inner,cls='')=>`<div class="face front"><div class="screen ${cls}">${inner}</div><div class="island"></div></div>`;
+
+// phone A: missed calls
+const calls=[['(703) 555-0142','10:12 AM'],['(571) 555-0198','10:48 AM'],['Unknown caller','11:05 AM'],['(202) 555-0117','12:30 PM'],['(703) 555-0163','1:15 PM'],['(571) 555-0124','2:02 PM'],['(202) 555-0181','2:40 PM']];
+document.getElementById('phA').innerHTML=frontShell(`${sb('#F6F6F3')}
+ <div id="scrA" style="position:absolute;left:0;right:0;top:0;padding:52px 20px 0">
+  <div style="display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#aab0d8"><span style="display:flex;align-items:center;gap:6px"><i style="display:block;width:16px;height:16px;border-radius:50%;background:#C2C5CD"></i>Phone</span><span style="display:flex;gap:5px"><i style="display:block;width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.18)"></i><i style="display:block;width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.18)"></i></span></div>
+  <div style="text-align:center;margin-top:30px" class="lbl">Missed today</div>
+  <div style="text-align:center;font-size:50px;font-weight:300;letter-spacing:-.02em;line-height:1.15">6 calls</div>
+  <div style="text-align:center" class="lbl">while you were with customers</div>
+  <div style="font-size:11px;font-weight:600;margin:26px 0 4px">Recents</div>
+  ${calls.map(([n,t])=>`<div class="row"><span class="dot" style="background:rgba(255,255,255,.12)">${ICON.missed}</span><span class="t"><b>${n}</b><s>Missed call · ${t}</s></span><span class="r" style="width:16px;height:16px;border-radius:50%;border:1.3px solid #8f95c4;font-size:9px;display:flex;align-items:center;justify-content:center">i</span></div>`).join('')}
+ </div>`,'scr-a');
+
+// phone B: Spectre live call
+document.getElementById('phB').innerHTML=frontShell(`
+ <div class="navy" style="position:absolute;left:0;right:0;top:0;height:268px;padding-top:50px">${sb('#F6F6F3')}
+  <div class="brandtxt">SPECTRE</div>
+  <div class="tabs" style="margin-top:9px"><span class="on">Calls</span><span>Bookings</span><span>Sales</span></div>
+  <div class="lbl" style="text-align:center;margin-top:22px">On the line · Haircut inquiry</div>
+  <div id="timer" style="text-align:center;font-size:52px;font-weight:300;letter-spacing:-.02em;line-height:1.15">0:00</div>
+  <div style="text-align:center;margin-top:8px"><span class="citbtn">View call details</span></div>
+ </div>
+ <div class="pill" id="pillB" style="top:236px"><span class="ico">${ICON.check}</span><span><b>Inquiry handled</b><s>Booking requested · Fri 2:30 PM</s></span><span class="now">now</span></div>
+ <div style="position:absolute;left:0;right:0;top:268px;bottom:0;background:#F6F6F3;padding:34px 16px 0">
+  <div class="sec">Today</div>
+  <div class="icons">${[['web','Website'],['cal','Booking'],['voice','Voice'],['pos','POS'],['rec','Receipt']].map(([k,l])=>`<div><span>${ICON[k]}</span>${l}</div>`).join('')}</div>
+  <div class="sec" style="margin-top:16px">Recent</div>
+  <div class="row wrow"><span class="dot" style="background:#e9e9f2">${ICON.cal.replace('<svg','<svg width="15" height="15"')}</span><span class="t"><b>Booking request</b><s>Haircut · Fri 2:30 PM</s></span><span class="r">2m</span></div>
+  <div class="row wrow"><span class="dot" style="background:#e9e9f2">${ICON.voice.replace('<svg','<svg width="15" height="15"')}</span><span class="t"><b>Call answered</b><s>Hours question</s></span><span class="r">9m</span></div>
+ </div>
+ <div class="navbar"><i></i><i style="border-radius:50%"></i></div>`);
+
+// card: booking request
+document.getElementById('card').innerHTML=`
+ <div style="width:52px;height:52px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;margin:0 auto">${ICON.calW}</div>
+ <div class="mono" style="text-align:center;font-size:9.5px;color:var(--blue);margin-top:14px;letter-spacing:.24em">Booking request</div>
+ <div style="text-align:center;font-size:21px;font-weight:600;margin-top:6px">Haircut · 45 min</div>
+ <div style="text-align:center;font-size:11px;color:#6b6e79;margin-top:2px">Requested through Spectre receptionist</div>
+ <div style="font-size:12px;font-weight:600;margin:22px 0 4px">Details</div>
+ <div class="kv"><span>Customer</span><span>Jordan M.</span></div>
+ <div class="kv"><span>Requested time</span><span>Fri, 2:30 PM</span></div>
+ <div class="kv"><span>Barber</span><span>First available</span></div>
+ <div class="kv"><span>Deposit</span><span>20% when confirmed</span></div>
+ <div style="height:1px;background:#e6e6e1;margin:12px 0"></div>
+ <div class="kv"><span>Status</span><span style="font-weight:600">Awaiting confirmation</span></div>
+ <div class="btn" style="margin-top:16px;font-size:14px;padding:12px 0">Confirm booking</div>
+ <div style="text-align:center;font-size:10px;color:#8a8d96;margin-top:9px">The customer is notified after you confirm.</div>`;
+
+// phone D: back + dashboard (D) + POS ticket (E)
+document.getElementById('phD').innerHTML=`
+ <div class="face back"><div class="bump"><div class="lens" style="left:12px;top:12px"></div><div class="lens" style="left:12px;top:64px"></div><div class="lens" style="left:64px;top:38px"></div><i style="position:absolute;right:16px;top:14px;width:12px;height:12px;border-radius:50%;background:#e9e3c8;opacity:.8"></i></div></div>
+ ${frontShell(`
+ <div id="scrD" style="position:absolute;inset:0;background:#F6F6F3">
+  <div class="navy" style="position:absolute;left:0;right:0;top:0;height:300px;padding-top:50px">${sb('#F6F6F3')}
+   <div class="brandtxt">SPECTRE</div>
+   <div class="tabs" style="margin-top:9px"><span>Calls</span><span class="on">Today</span><span>Sales</span></div>
+   <div style="margin:22px 14px 0;border-radius:14px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);padding:14px 16px 16px">
+    <div style="display:flex;justify-content:space-between" class="mono"><span style="font-size:7.5px;color:#aab0d8;letter-spacing:.18em">Handled today</span><span style="font-size:7.5px;color:#aab0d8;letter-spacing:.18em">Since 8 AM</span></div>
+    <div style="display:flex;align-items:baseline;gap:6px;margin-top:4px"><span id="cnt" style="font-size:52px;font-weight:300;letter-spacing:-.02em;line-height:1.1">18</span><span style="font-size:11px;color:#aab0d8">calls</span></div>
+    <div style="height:3px;border-radius:2px;background:rgba(255,255,255,.14);margin-top:8px"><div id="bar" style="height:3px;border-radius:2px;background:var(--cit);width:50%"></div></div>
+    <div style="font-size:8.5px;color:#aab0d8;margin-top:6px">Calls answered, booked or routed</div>
+   </div>
+   <div id="chip" style="position:absolute;right:30px;top:146px;text-align:center" ><span class="citbtn" style="font-size:9px;padding:4px 10px">+1 handled</span></div>
+  </div>
+  <div style="position:absolute;left:0;right:0;top:300px;padding:6px 16px 0">
+   <div class="sec">Recent</div>
+   <div class="row wrow"><span class="dot" style="background:#e9e9f2">${ICON.cal.replace('<svg','<svg width="15" height="15"')}</span><span class="t"><b>New booking</b><s>Haircut · Fri 2:30 PM</s></span><span class="r">now</span></div>
+   <div class="row wrow"><span class="dot" style="background:#e9e9f2">${ICON.voice.replace('<svg','<svg width="15" height="15"')}</span><span class="t"><b>Inquiry handled</b><s>Parking question</s></span><span class="r">4m</span></div>
+   <div class="row wrow"><span class="dot" style="background:#e9e9f2">${ICON.web.replace('<svg','<svg width="15" height="15"')}</span><span class="t"><b>Tour request</b><s>Sat · 11:00 AM</s></span><span class="r">12m</span></div>
+  </div>
+  <div class="navbar"><i></i><i style="border-radius:50%"></i></div>
+ </div>
+ <div id="scrE" style="position:absolute;inset:0;background:#F6F6F3">
+  <div class="navy" style="position:absolute;left:0;right:0;top:0;height:262px;padding-top:50px">${sb('#F6F6F3')}
+   <div class="brandtxt">SPECTRE POS</div>
+   <div class="tabs" style="margin-top:9px"><span>Sale</span><span class="on">Repairs</span><span>Reports</span></div>
+   <div class="lbl" style="text-align:center;margin-top:22px">Repair #1042 · iPhone 14</div>
+   <div style="text-align:center;font-size:48px;font-weight:300;letter-spacing:-.02em;line-height:1.15">$149.00</div>
+   <div class="lbl" style="text-align:center">Balance due</div>
+  </div>
+  <div class="pill" id="pillE" style="top:232px"><span class="ico">${ICON.check}</span><span><b>Deposit recorded</b><s>$40.00 · Card</s></span><span class="now">now</span></div>
+  <div style="position:absolute;left:0;right:0;top:262px;padding:36px 18px 0;color:var(--obs)">
+   <div class="sec" style="margin-top:0">Ticket</div>
+   <div class="row wrow"><span class="t"><b>Screen replacement</b><s>Parts and labor</s></span><span class="r">$189.00</span></div>
+   <div class="row wrow"><span class="t"><b>Deposit paid</b><s>Card · today</s></span><span class="r">−$40.00</span></div>
+   <div class="row wrow"><span class="t"><b>Balance</b><s>Due at pickup</s></span><span class="r" style="font-weight:600;opacity:1">$149.00</span></div>
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px"><span style="font-size:9px;background:#e4e5ea;border-radius:10px;padding:4px 10px;color:#3b3e48">Awaiting parts</span><span class="btn" style="font-size:10px;padding:7px 14px">Record payment</span></div>
+  </div>
+  <div class="navbar"><i></i><i style="border-radius:50%"></i></div>
+ </div>`)}`;
+
+// floating cards
+const FC=[ // [cx,cy,label,main,sub,in,out]
+ [240,320,'Barbershop','New booking','Haircut · Fri 2:30 PM',16.25,17.55],
+ [1010,268,'Hotel','Call answered','Parking question',16.48,17.42],
+ [326,560,'Repair shop','Deposit recorded','$40 · Screen repair',16.72,17.65],
+ [1020,520,'Pilates studio','Trial class request','Sat · 9:00 AM',17.18,17.62],
+ [240,320,'Café','Pickup order','Ready at 12:15 PM',17.68,18.62],
+ [326,560,'Homebuilder','Tour request','Sat · 11:00 AM',17.95,18.62],
+ [1010,268,'Auto detailing','Callback set','Today · 4:30 PM',18.12,19.0],
+ [1020,520,'Salon','Booking request','Awaiting confirmation',18.35,19.05]];
+document.getElementById('fcs').innerHTML=FC.map(([x,y,l,m,s],i)=>`<div class="fc" id="fc${i}" style="left:${x}px;top:${y}px"><div class="l"><i></i>${l}</div><b>${m}</b><s>${s}</s></div>`).join('');
+
+// scene 1 words
+const W1=['a haircut.','a repair.','the dinner rush.','a class.','checkout.'];
+const T1=[0.53,0.83,1.13,1.43,1.73];
+document.getElementById('s1slot').innerHTML=W1.map((w,i)=>`<span class="w cit" id="w1_${i}">${w}</span>`).join('');
+
+// ---------- timeline ----------
+const $=id=>document.getElementById(id);
+const cl=x=>x<0?0:x>1?1:x;
+const r=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const ei=x=>x*x*x;
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const L=(a,b,p)=>a+(b-a)*p;
+function st(el,{o=1,b=0,x=0,y=0,s=1,rx=0,ry=0,rz=0}={}){
+  el.style.opacity=o.toFixed(4);
+  el.style.visibility=o<=0.002?'hidden':'visible';
+  el.style.filter=b>0.05?`blur(${b.toFixed(2)}px)`:'none';
+  el.style.transform=`translate(${x.toFixed(2)}px,${y.toFixed(2)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale(${s.toFixed(4)})`;
+}
+// fade+blur envelope: in over [a,b], out over [c,d]
+function env(t,a,b,c,d,bl=10,dy=0){
+  const i=eo(r(t,a,b)), o=c==null?0:ei(r(t,c,d));
+  return {o:i*(1-o), b:bl*(1-i)+bl*o, y:dy*(1-i)-dy*o};
+}
+const words=id=>[...$(id).querySelectorAll('.w')];
+let s1left=0;
+
+function logoAt(t,tS,tW0,tW1,tOut){
+  const el=$('logo');
+  if(t<tS||t>=tOut[1]){st(el,{o:0});return;}
+  const iS=eo(r(t,tS,tS+0.22)), o=ei(r(t,tOut[0],tOut[1]));
+  const w=eio(r(t,tW0,tW1));
+  const dx=L(78,0,w), dy=L(69,0,w);
+  st(el,{o:iS*(1-o), b:9*(1-iS)+9*o, x:dx, y:dy, s:L(0.94,1,iS)});
+  $('logoS').style.clipPath='polygon(60px 0,270px 0,270px 240px,150px 300px,60px 300px)';
+  const xr=L(24,480,w), top=x=>360-0.44*(x-24), bot=x=>444-0.44*(x-24);
+  $('logoW').style.clipPath=`polygon(24px ${top(24)}px,${xr}px ${top(xr)}px,${xr}px ${bot(xr)}px,24px ${bot(24)}px)`;
+}
+
+function render(t){
+  const dark = t<8.70 || t>=22.80;
+  $('bgDark').style.opacity=dark?1:0; $('bgLight').style.opacity=dark?0:1;
+
+  // 1 ── "Your phone rings during …"
+  const s1o=1-ei(r(t,2.20,2.36));
+  const p=env(t,0.20,0.36,null,null,8);
+  $('s1').style.left=s1left+'px';
+  st($('s1p'),{o:p.o*s1o,b:p.b+8*(1-s1o)});
+  W1.forEach((w,i)=>{
+    const a=T1[i], nxt=T1[i+1];
+    const e=env(t,a,a+0.13,nxt??null,nxt?nxt+0.12:null,8,6);
+    st($('w1_'+i),{o:e.o*s1o,b:e.b+8*(1-s1o),y:e.y});
+  });
+
+  // 2 ── missed-calls phone
+  {
+    const el=$('phA');
+    if(t<2.15||t>4.55){st(el,{o:0});}
+    else{
+      const rise=eo(r(t,2.17,2.77)), zoom=eo(r(t,2.88,3.36)), ex=ei(r(t,4.12,4.53));
+      const s=L(1.7,2.05,zoom);
+      const top=L(L(720,283,rise),-10,zoom);
+      const cy=top+310*s;
+      st(el,{o:1-ex,b:16*ex,x:-340*ex,y:cy-360,s});
+      $('scrA').style.transform=`translateY(${(-232*eio(r(t,3.0,4.1))).toFixed(2)}px)`;
+    }
+  }
+
+  // 3 ── "What if you never" / "Missed one again?"
+  { const wa=words('s3a'), T=[[4.63,4.80],[4.72,4.90],[4.95,5.12]];
+    wa.forEach((el,i)=>{const e=env(t,T[i][0],T[i][1],5.36,5.50,8,5); st(el,{o:e.o,b:e.b,y:e.y});});
+    const wb=words('s3b'), U=[[5.42,5.60],[5.66,5.82]];
+    wb.forEach((el,i)=>{const e=env(t,U[i][0],U[i][1],6.50,6.64,8,5); st(el,{o:e.o,b:e.b,y:e.y});});
+  }
+
+  // 4 / 12 ── logo
+  if(t<12) logoAt(t,6.63,7.48,7.82,[8.56,8.70]); else logoAt(t,25.28,25.98,26.30,[99,100]);
+  { const m=env(t,7.58,7.74,8.56,8.70,6); st($('meet'),{o:m.o,b:m.b});
+    const g=env(t,7.68,7.86,8.56,8.70,6); st($('tag'),{o:g.o,b:g.b});
+    const c=env(t,7.95,8.12,8.56,8.70,4); st($('caps'),{o:c.o,b:c.b});
+    const c2=env(t,26.42,26.62,null,null,4); st($('caps2'),{o:c2.o,b:c2.b});
+  }
+
+  // 5 ── Answer.
+  { const el=$('phB');
+    if(t<8.70||t>11.47){st(el,{o:0});}
+    else{
+      const sharp=eo(r(t,8.70,9.05)), tilt=eio(r(t,10.43,11.30)), out=r(t,11.28,11.46);
+      st(el,{o:1-ei(out),b:10*(1-sharp)+8*tilt*tilt+10*out,s:L(1.03,2.45,tilt),y:L(0,470,tilt),rx:L(0,42,tilt)});
+      const sec=Math.round(45*eio(r(t,9.0,10.2)));
+      $('timer').textContent=`0:${String(sec).padStart(2,'0')}`;
+      const pl=eo(r(t,10.13,10.38)); st($('pillB'),{o:pl,y:-18*(1-pl),s:L(.94,1,pl)});
+    }
+    const a=env(t,8.86,9.12,10.24,10.38,8); st($('sAns'),{o:a.o,b:a.b});
+  }
+
+  // 6 ── Book.
+  { const el=$('card');
+    if(t<11.33||t>14.22){st(el,{o:0});}
+    else{
+      const i=eo(r(t,11.33,11.78)), z=eio(r(t,12.33,12.96)), o=ei(r(t,14.0,14.2));
+      st(el,{o:i*(1-o),b:12*(1-i)+12*o,s:L(1.05,1,i)*L(1,1.75,z),y:L(0,-328,z)});
+    }
+    const a=env(t,11.58,11.74,12.07,12.36,8); st($('sBook'),{o:a.o,b:a.b});
+  }
+
+  // 7–9 ── flip, dashboard, cards, Sell.
+  { const el=$('phD');
+    if(t<14.2||t>21.2){st(el,{o:0});}
+    else{
+      let x,y,s,ry,rz;
+      const f=r(t,14.2,15.0);
+      ry=L(200,0,eio(f)); rz=L(13,0,eo(f)); x=L(420,0,eo(f)); s=1.03; y=0;
+      const z=eio(r(t,15.3,15.9)); s=L(s,1.52,z); y=L(0,374,z);
+      const m=eio(r(t,18.5,19.2)); s=L(s,0.94,m); y=L(y,-33,m); x=L(x,166,m);
+      const dn=ei(r(t,20.5,21.17)); y=L(y,760,dn);
+      st(el,{x,y,s,ry,rz});
+      // screens
+      const sw=eio(r(t,18.66,18.80)); $('scrD').style.opacity=1-sw; $('scrE').style.opacity=sw;
+      let n=18; FC.forEach(c=>{ if(t>=c[5]+0.35) n++; }); $('cnt').textContent=n;
+      $('bar').style.width=(40+n*1.9)+'%';
+      const ch=env(t,16.42,16.58,18.3,18.5,4,6); st($('chip'),{o:ch.o,b:ch.b,y:ch.y});
+      const pe=eo(r(t,19.43,19.58)); st($('pillE'),{o:pe,y:-18*(1-pe),s:L(.94,1,pe)});
+    }
+    const hw=words('s8'), H=[[15.97,16.12],[16.07,16.22],[16.15,16.30],[16.22,16.36],[16.30,16.46]];
+    hw.forEach((w,i)=>{const e=env(t,H[i][0],H[i][1],18.48,18.66,8,4); st(w,{o:e.o,b:e.b,y:e.y});});
+    FC.forEach((c,i)=>{const e=env(t,c[5],c[5]+0.16,c[6],c[6]+0.2,10,10); const dr=-14*r(t,c[5],c[6]+0.2); st($('fc'+i),{o:e.o,b:e.b,y:e.y+dr,s:L(.96,1,e.o)});});
+    const a=env(t,18.86,19.02,20.44,20.6,8); st($('sSell'),{o:a.o,b:a.b});
+  }
+
+  // 10 ── Website. Booking. Reception. POS.
+  { const T=[21.23,21.45,21.66,21.87];
+    words('s10').forEach((w,i)=>{const e=env(t,T[i],T[i]+0.16,22.56,22.72,10,0); st(w,{o:e.o*(t<22.8?1:0),b:e.b});});
+  }
+
+  // 11 ── brand signature
+  { const a=env(t,22.88,23.04,24.98,25.16,8,4); words('s11a').forEach(w=>st(w,{o:a.o,b:a.b,y:a.y}));
+    const b=env(t,23.22,23.38,24.98,25.16,8,4); words('s11b').forEach(w=>st(w,{o:b.o,b:b.b,y:b.y}));
+    const c=env(t,23.40,23.62,24.98,25.16,4); st($('s11c'),{o:c.o,b:c.b});
+  }
+}
+
+window.ready=document.fonts.ready.then(()=>{
+  // fixed left edge for scene 1, centred on the widest variant
+  const pw=$('s1p').getBoundingClientRect().width+12;
+  const mw=Math.max(...W1.map((_,i)=>$('w1_'+i).getBoundingClientRect().width));
+  s1left=Math.round((1280-pw-mw)/2);
+  // logo final position: plate centred at (640,322)
+  const lg=$('logo'); lg.style.left='400px'; lg.style.top='100px';
+  render(0); return true;
+});
+window.render=render;
+// live preview when opened in a browser: ?play
+if(location.search.includes('play')){window.ready.then(()=>{const t0=performance.now();(function f(){render(((performance.now()-t0)/1000)%27.63);requestAnimationFrame(f)})()});}
+</script>
+</body>
+</html>
